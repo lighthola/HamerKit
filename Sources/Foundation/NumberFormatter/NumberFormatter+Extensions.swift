@@ -1,7 +1,10 @@
 import Foundation
 
 public extension NumberFormatter {
-    
+
+    /// 使用者以台灣為主，格式固定用台灣地區，不受裝置地區設定影響（沒設地區時會少千分位）
+    private static var taiwanLocale: Locale { Locale(identifier: "zh_TW") }
+
     /// 用於顯示台幣金額的格式化工具
     /// - 貨幣符號: $ (台灣常用的美元符號表示新台幣)
     /// - 小數位數: 0 (台幣通常不顯示小數)
@@ -9,6 +12,7 @@ public extension NumberFormatter {
     /// - 注意: 使用 $ 而非 NT$ 或 TWD,符合台灣本地顯示習慣
     static var twdCurrency: NumberFormatter {
         let formatter = NumberFormatter()
+        formatter.locale = taiwanLocale
         formatter.numberStyle = .currency
         formatter.maximumFractionDigits = 0
         formatter.currencySymbol = "$"
@@ -21,6 +25,7 @@ public extension NumberFormatter {
     /// - 範例: 1234.56 → "1,235"
     static var integerDecimal: NumberFormatter {
         let formatter = NumberFormatter()
+        formatter.locale = taiwanLocale
         formatter.numberStyle = .decimal
         formatter.maximumFractionDigits = 0
         return formatter
@@ -33,6 +38,7 @@ public extension NumberFormatter {
     /// - 注意: 使用前需先將數字除以 1000
     static var kSuffixNumber: NumberFormatter {
         let formatter = NumberFormatter()
+        formatter.locale = taiwanLocale
         formatter.minimumFractionDigits = 0
         formatter.maximumFractionDigits = 1
         formatter.roundingMode = .floor
